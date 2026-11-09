@@ -11,13 +11,13 @@ resource "azurerm_subnet" "admin" {
   address_prefixes                     = [var.infrastructure.virtual_networks.sap.subnet_admin.prefix]
 
   private_endpoint_network_policies    = var.private_endpoint_network_policies
-  default_outbound_access_enabled      = var.options.default_outbound_access_enabled
 
-  service_endpoints                    = var.use_service_endpoint ? (
-                                          ["Microsoft.Storage", "Microsoft.KeyVault"]
-                                          ) : (
-                                          null
-                                         )
+  dynamic "service_endpoint" {
+                                         for_each = local.service_endpoints
+                                           content {
+                                             service            = service_endpoint.value
+                                           }
+  }
 }
 
 data "azurerm_subnet" "admin" {
@@ -39,13 +39,13 @@ resource "azurerm_subnet" "db" {
   address_prefixes                     = [var.infrastructure.virtual_networks.sap.subnet_db.prefix]
 
   private_endpoint_network_policies    = var.private_endpoint_network_policies
-  default_outbound_access_enabled      = var.options.default_outbound_access_enabled
 
-  service_endpoints                    = var.use_service_endpoint ? (
-                                           ["Microsoft.Storage", "Microsoft.KeyVault"]
-                                           ) : (
-                                           null
-                                         )
+  dynamic "service_endpoint" {
+                                         for_each = local.service_endpoints
+                                           content {
+                                             service            = service_endpoint.value
+                                           }
+  }
 }
 
 data "azurerm_subnet" "db" {
@@ -66,13 +66,14 @@ resource "azurerm_subnet" "app" {
   address_prefixes                     = [var.infrastructure.virtual_networks.sap.subnet_app.prefix]
 
   private_endpoint_network_policies    = var.private_endpoint_network_policies
-  default_outbound_access_enabled      = var.options.default_outbound_access_enabled
 
-  service_endpoints                    = var.use_service_endpoint ? (
-                                           ["Microsoft.Storage", "Microsoft.KeyVault"]
-                                           ) : (
-                                           null
-                                         )
+
+  dynamic "service_endpoint" {
+                                         for_each = local.service_endpoints
+                                           content {
+                                             service            = service_endpoint.value
+                                           }
+  }
 }
 
 data "azurerm_subnet" "app" {
@@ -93,13 +94,14 @@ resource "azurerm_subnet" "endpoint" {
   address_prefixes                     = [var.infrastructure.virtual_networks.sap.subnet_endpoint.prefix]
 
   private_endpoint_network_policies    = var.private_endpoint_network_policies
-  default_outbound_access_enabled      = var.options.default_outbound_access_enabled
 
-  service_endpoints                    = var.use_service_endpoint ? (
-                                           ["Microsoft.Storage", "Microsoft.KeyVault"]
-                                           ) : (
-                                           null
-                                         )
+
+  dynamic "service_endpoint" {
+                                         for_each = local.service_endpoints
+                                           content {
+                                             service            = service_endpoint.value
+                                           }
+  }
 }
 
 data "azurerm_subnet" "endpoint" {
@@ -121,13 +123,14 @@ resource "azurerm_subnet" "web" {
   address_prefixes                     = [var.infrastructure.virtual_networks.sap.subnet_web.prefix]
 
   private_endpoint_network_policies    = var.private_endpoint_network_policies
-  default_outbound_access_enabled      = var.options.default_outbound_access_enabled
 
-  service_endpoints                    = var.use_service_endpoint ? (
-                                           ["Microsoft.Storage", "Microsoft.KeyVault"]
-                                           ) : (
-                                           null
-                                         )
+
+  dynamic "service_endpoint" {
+                                         for_each = local.service_endpoints
+                                           content {
+                                             service            = service_endpoint.value
+                                           }
+  }
 }
 
 data "azurerm_subnet" "web" {
