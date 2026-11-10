@@ -116,7 +116,12 @@ resource "azurerm_subnet" "endpoint" {
   address_prefixes                     = [var.infrastructure.virtual_networks.sap.subnet_endpoint.prefix]
   default_outbound_access_enabled      = var.options.default_outbound_access_enabled
 
-  service_endpoints                    = ["Microsoft.Storage", "Microsoft.KeyVault"]
+  dynamic "service_endpoint" {
+                                         for_each = local.service_endpoints
+                                           content {
+                                             service            = service_endpoint.value
+                                           }
+  }
 }
 
 resource "azurerm_subnet_route_table_association" "endpoint" {
