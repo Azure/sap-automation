@@ -581,6 +581,7 @@ locals {
 
   deploy_monitoring_extension          = local.enable_deployment && var.infrastructure.deploy_monitoring_extension && length(var.application_tier.user_assigned_identity_id) > 0
 
-  
-use_system_assigned_identity         = var.options.use_entra_login || (var.use_msi_for_clusters && var.application_tier.scs_high_availability)
+  service_endpoints                    = var.use_private_endpoint ? ["Microsoft.Storage", "Microsoft.KeyVault"] : []
+
+  use_system_assigned_identity         = var.options.use_entra_login || (var.use_msi_for_clusters && var.application_tier.scs_high_availability)
 }
