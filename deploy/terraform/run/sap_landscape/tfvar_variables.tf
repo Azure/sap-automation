@@ -212,6 +212,13 @@ variable "peer_with_control_plane_vnet"         {
                                                   default     = true
                                                 }
 
+variable "default_outbound_access_enabled"      {
+                                                  description = "Boolean value indicating if default outbound access should be enabled for the deployment. When false, private subnets block outbound access to the internet"
+                                                  default     = true
+                                                  type        = bool
+                                                }
+
+
 
 #######################################4#######################################8
 #                                                                              #
@@ -680,6 +687,10 @@ variable "deploy_defender_extension"            {
                                                   default     = false
                                                 }
 
+variable "use_entra_login"                      {
+                                                  description = "Boolean indicating whether to use Entra login for authentication"
+                                                  default     = false
+}
 
 #########################################################################################
 #                                                                                       #

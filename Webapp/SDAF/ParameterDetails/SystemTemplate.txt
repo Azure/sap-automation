@@ -422,6 +422,9 @@ $$deploy_monitoring_extension$$
 # If defined, will add the Microsoft.Azure.Security.Monitoring extension to the virtual machines
 $$deploy_defender_extension$$
 
+# If defined, will add the Microsoft.Azure.Entra login extension to the virtual machines
+$$use_entra_login$$
+
 # If defined, defines the patching mode for the virtual machines
 $$patch_mode$$
 
@@ -752,6 +755,9 @@ $$use_loadbalancers_for_standalone_deployments$$
 # use_private_endpoint is a boolean flag controlling if the key vaults and storage accounts have private endpoints
 $$use_private_endpoint$$
 
+
+# Boolean value indicating if default outbound access should be enabled for the deployment. When false, private subnets block outbound access to the internet"
+$$default_outbound_access_enabled$$
 
 #########################################################################################
 #                                                                                       #

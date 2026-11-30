@@ -196,6 +196,11 @@ variable "use_secondary_ips"                    {
                                                   default     = false
                                                 }
 
+variable "default_outbound_access_enabled"      {
+                                                  description = "Boolean value indicating if default outbound access should be enabled for the deployment. When false, private subnets block outbound access to the internet"
+                                                  default     = true
+                                                  type        = bool
+                                                }
 
 #######################################4#######################################8
 #                                                                              #
@@ -1694,6 +1699,11 @@ variable "platform_updates"                     {
                                                   description = "Specifies whether VMAgent Platform Updates is enabled"
                                                   default     = "true"
                                                 }
+
+variable "use_entra_login"                      {
+                                                  description = "Boolean indicating whether to use Entra login for authentication"
+                                                  default     = false
+}
 
 #########################################################################################
 #                                                                                       #
