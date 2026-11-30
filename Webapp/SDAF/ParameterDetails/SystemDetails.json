@@ -353,6 +353,15 @@
         "Display": 2
       },
       {
+        "Name": "default_outbound_access_enabled",
+        "Required": false,
+        "Description": "Boolean value indicating if default outbound access should be enabled for the deployment. When false, private subnets block outbound access to the internet",
+        "Type": "checkbox",
+        "Options": [],
+        "Overrules": "",
+        "Display": 2
+      },
+      {
         "Name": "shared_access_key_enabled",
         "Required": false,
         "Description": "Storage account authorization using Shared Access Key.",
@@ -1479,6 +1488,15 @@
         "Name": "deploy_defender_extension",
         "Required": false,
         "Description": "If defined, will add the Microsoft.Azure.Security.Monitoring extension to the virtual machines",
+        "Type": "checkbox",
+        "Options": [],
+        "Overrules": "",
+        "Display": 2
+      },
+      {
+        "Name": "use_entra_login",
+        "Required": false,
+        "Description": "If defined, will add the Microsoft.Azure.Entra login extension to the virtual machines",
         "Type": "checkbox",
         "Options": [],
         "Overrules": "",

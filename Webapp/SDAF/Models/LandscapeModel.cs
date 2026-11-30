@@ -250,6 +250,8 @@ namespace SDAFWebApp.Models
 
         public bool? deploy_defender_extension { get; set; } = false;
 
+        public bool? use_entra_login { get; set; } = false;
+
         /*---------------------------------------------------------------------------8
         |                                                                            |
         |                       Networking information                               |
@@ -280,6 +282,8 @@ namespace SDAFWebApp.Models
         public bool? use_service_endpoint { get; set; } = true;
 
         public bool? peer_with_control_plane_vnet { get; set; } = true;
+
+        public bool? default_outbound_access_enabled { get; set; } = true;
 
         /*---------------------------------------------------------------------------8
         |                                                                            |
