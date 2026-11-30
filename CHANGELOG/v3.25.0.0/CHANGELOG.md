@@ -55,9 +55,8 @@
 - Updated Azure SDK, authentication, packaging, and other web application
   dependencies, along with CI security-scanning actions.
 - Updated Azure OIDC test mocks for app-registration setup changes.
-- Remove the requirement for the Build Service user to be a project administrator, now using project contributor role instead.
-- Remove SAPDeploymentUtilities module and associated files
-- 
+- Removed the requirement for the Build Service user to be a project administrator, now using the project contributor role instead.
+- Removed the SAPDeploymentUtilities module and associated files.
 
 ## Notes
 
