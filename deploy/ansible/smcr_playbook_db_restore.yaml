@@ -31,4 +31,5 @@
       vars:
         function:                       cleanup
         target:                         all
+        cleanup:                        true
       tags:                             [always]

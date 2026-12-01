@@ -124,6 +124,8 @@ class CallbackModule(DefaultCallback):
                     levels.append(int(tag[len(self._silent_task_prefix) :]))
                 except ValueError:
                     pass
+                    # Ignore malformed silent_v tags (e.g. "silent_vx") and continue scanning.
+                    continue
         return min(levels) if levels else -1
 
     # ----------------------------------+---------------------------------------

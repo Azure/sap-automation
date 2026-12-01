@@ -250,8 +250,8 @@ resource "azurerm_linux_virtual_machine" "web" {
   dynamic "identity"   {
                          for_each = range(length(var.application_tier.user_assigned_identity_id) > 0 || var.options.use_entra_login ? 1 : 0)
                          content {
-                                   type         = var.options.use_entra_login ? "UserAssigned,SystemAssigned" : "UserAssigned"
-                                   identity_ids = [var.application_tier.user_assigned_identity_id]
+                                    type         = var.options.use_entra_login ? (length(var.application_tier.user_assigned_identity_id) > 0 ? "SystemAssigned, UserAssigned" : "SystemAssigned") : "UserAssigned"
+                                    identity_ids = length(var.application_tier.user_assigned_identity_id) > 0 ? [var.application_tier.user_assigned_identity_id] : null
                                  }
                        }
   lifecycle {
@@ -394,9 +394,9 @@ resource "azurerm_windows_virtual_machine" "web" {
   dynamic "identity"   {
                          for_each = range(length(var.application_tier.user_assigned_identity_id) > 0 || var.options.use_entra_login ? 1 : 0)
                          content {
-                                   type         = var.options.use_entra_login ? "UserAssigned,SystemAssigned" : "UserAssigned"
-                                   identity_ids = [var.application_tier.user_assigned_identity_id]
-                                 }
+                                    type         = var.options.use_entra_login ? (length(var.application_tier.user_assigned_identity_id) > 0 ? "SystemAssigned, UserAssigned" : "SystemAssigned") : "UserAssigned"
+                                    identity_ids = length(var.application_tier.user_assigned_identity_id) > 0 ? [var.application_tier.user_assigned_identity_id] : null
+                                 }                                 }
                        }
   lifecycle {
     ignore_changes = [
