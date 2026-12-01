@@ -396,7 +396,7 @@ resource "azurerm_windows_virtual_machine" "web" {
                          content {
                                     type         = var.options.use_entra_login ? (length(var.application_tier.user_assigned_identity_id) > 0 ? "SystemAssigned, UserAssigned" : "SystemAssigned") : "UserAssigned"
                                     identity_ids = length(var.application_tier.user_assigned_identity_id) > 0 ? [var.application_tier.user_assigned_identity_id] : null
-                                 }                                 }
+                                 }
                        }
   lifecycle {
     ignore_changes = [
