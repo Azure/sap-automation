@@ -658,7 +658,7 @@ resources:
       Write-Verbose "Initializing variables from parameters"
       $ArmTenantId = $TenantId
       $ControlPlaneSubscriptionIdInternal = $ControlPlaneSubscriptionId
-      $VersionLabel = "v3.24.1.0"
+      $VersionLabel = "v3.25.0.0"
       Write-Verbose "Version label set to: $VersionLabel"
       $ApplicationRoleId = 'b1e9099d-97dc-4eb7-a25e-7a33c87c93f2'
 
@@ -1300,7 +1300,7 @@ resources:
         }
         projectEntitlements = @([ordered]@{
             group      = @{
-              groupType = "projectAdministrator"
+              groupType = "projectContributor"
             }
             projectRef = @{
               id = $ProjectId
