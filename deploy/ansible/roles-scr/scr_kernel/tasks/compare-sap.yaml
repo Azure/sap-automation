@@ -53,6 +53,8 @@
     scr_common_keys:                    "{{ _source_map.keys() |  intersect(_target_map.keys()) }}"
     scr_extra_on_target:                "{{ _target_map.keys() | difference(_source_map.keys()) }}"
     scr_missing_on_target:              "{{ _source_map.keys() | difference(_target_map.keys()) }}"
+    scr_matches:                        []
+    scr_changed:                        []
   tags:
     - silent_v1
 
