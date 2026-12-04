@@ -21,6 +21,7 @@ resource "azurerm_subnet" "admin" {
                                            content {
                                              service            = service_endpoint.value
                                            }
+  }
 
 }
 
@@ -62,6 +63,7 @@ resource "azurerm_subnet" "db" {
                                            content {
                                              service            = service_endpoint.value
                                            }
+  }
 
 }
 
@@ -107,6 +109,7 @@ resource "azurerm_subnet" "storage" {
                                            content {
                                              service            = service_endpoint.value
                                            }
+  }
 
 }
 
