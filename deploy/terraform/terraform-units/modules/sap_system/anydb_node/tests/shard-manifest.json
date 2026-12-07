@@ -1,0 +1,7 @@
+{
+  "module": "deploy/terraform/terraform-units/modules/sap_system/anydb_node",
+  "shards": [
+    { "file": "plan_shape_entra_login.tftest.hcl", "runs": 8 }
+  ],
+  "total_runs": 8
+}
