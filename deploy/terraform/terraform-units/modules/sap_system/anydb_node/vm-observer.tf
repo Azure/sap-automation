@@ -151,7 +151,7 @@ resource "azurerm_linux_virtual_machine" "observer" {
 
 resource "azurerm_virtual_machine_extension" "aad_login_observer_lnx" {
   provider                             = azurerm.main
-  count                                = var.options.use_entra_login ? length(azurerm_linux_virtual_machine.observer) : 0
+  count                                = local.deploy_observer && var.options.use_entra_login && upper(local.anydb_ostype) == "LINUX" ? local.db_zone_count : 0
   virtual_machine_id                   = azurerm_linux_virtual_machine.observer[count.index].id
   name                                 = "AADSSHLoginForLinux"
   publisher                            = "Microsoft.Azure.ActiveDirectory"
@@ -161,7 +161,7 @@ resource "azurerm_virtual_machine_extension" "aad_login_observer_lnx" {
 
 resource "azurerm_virtual_machine_extension" "aad_login_observer_win" {
   provider                             = azurerm.main
-  count                                = var.options.use_entra_login ? length(azurerm_windows_virtual_machine.observer) : 0
+  count                                = local.deploy_observer && var.options.use_entra_login && upper(local.anydb_ostype) == "WINDOWS" ? local.db_zone_count : 0
   virtual_machine_id                   = azurerm_windows_virtual_machine.observer[count.index].id
   name                                 = "AADLoginForWindows"
   publisher                            = "Microsoft.Azure.ActiveDirectory"
