@@ -169,7 +169,7 @@ variables {
     }
   }
   observer_vm_tags                          = {}
-  options                                   = { use_entra_login = true, resource_offset = 0 }
+  options                                   = { use_entra_login = true, resource_offset = 0, legacy_nic_order = false }
   order_deployment                          = []
   ppg                                       = []
   resource_group                            = [{ name = "rg-test", location = "westeurope" }]
