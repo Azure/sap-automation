@@ -97,7 +97,7 @@ resource "azapi_resource" "deployer" {
             projects    = [
               var.infrastructure.devops.agent_ado_project ]
             url         = var.infrastructure.devops.agent_ado_url
-            parallelism = 3
+            parallelism = 2
             openAccess  = false
           }
         ]
@@ -123,9 +123,9 @@ resource "azapi_resource" "deployer" {
 
         images = [
           {
-            aliases            = ["ubuntu-26.04"]
+            aliases            = ["ubuntu-24.04"]
             buffer             = "*"
-            wellKnownImageName = "ubuntu-26.04/latest"
+            wellKnownImageName = "ubuntu-24.04/latest"
           }
         ]
 
