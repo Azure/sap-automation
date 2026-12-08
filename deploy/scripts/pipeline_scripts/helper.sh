@@ -220,14 +220,15 @@ function LogonToAzure() {
 				if [ -v MSI_ID ]; then
 						TF_VAR_user_assigned_identity_id="$MSI_ID"
 						export TF_VAR_user_assigned_identity_id
+						if az account show > /dev/null 2>&1; then
+							echo "Already logged in with MSI, skipping az login."
+						else
+							az login --identity --allow-no-subscriptions --resource-id "$MSI_ID" --output none
+						fi
+
 						ARM_CLIENT_ID=$(az identity show --ids "$MSI_ID" --query clientId -o tsv)
 						if [ -n "$ARM_CLIENT_ID" ]; then
 							export ARM_CLIENT_ID
-							if az account show > /dev/null 2>&1; then
-								echo "Already logged in with MSI, skipping az login."
-							else
-								az login --identity --allow-no-subscriptions --resource-id "$MSI_ID" --output none
-							fi
 						else
 							echo "##vso[task.logissue type=error]Unable to retrieve client ID for the provided MSI_ID: $MSI_ID."
 						fi
