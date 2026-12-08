@@ -79,7 +79,7 @@ resource "azapi_resource" "deployer" {
   count                                         = var.infrastructure.dev_center_deployment ? 1 : 0
   name                                          = var.infrastructure.devops.agent_pool
   location                                      = var.infrastructure.resource_group.exists ? data.azurerm_resource_group.deployer[0].location : azurerm_resource_group.deployer[0].location
-  type                                          = "Microsoft.DevOpsInfrastructure/pools@2026-07-03-preview"
+  type                                          = "Microsoft.DevOpsInfrastructure/pools@2026-06-02"
   identity                                {
                                             type         = "UserAssigned"
                                             identity_ids = [
@@ -123,9 +123,9 @@ resource "azapi_resource" "deployer" {
 
         images = [
           {
-            aliases            = ["ubuntu-24.04"]
+            aliases            = ["ubuntu-26.04"]
             buffer             = "*"
-            wellKnownImageName = "ubuntu-24.04/latest"
+            wellKnownImageName = "ubuntu-26.04/latest"
           }
         ]
 
