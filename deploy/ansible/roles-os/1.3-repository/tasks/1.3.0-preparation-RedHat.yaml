@@ -23,6 +23,15 @@
           vars:
             rhui_repository_pattern:   "^rhel-{{ ansible_distribution_major_version }}-for-{{ ansible_architecture }}-(baseos|appstream|highavailability|sap-solutions)(-e4s|-eus)?-rhui-rpms$"
 
+        - name:                        "1.3.0 Repository - REDHAT - Select RHUI NetWeaver repositories"
+          when:
+            - platform != 'HANA'
+          ansible.builtin.set_fact:
+            rhui_nw_repository_ids:    "{{ rhui_repository_inventory.stdout.split() |
+                                           select('match', rhui_nw_repository_pattern) | unique | list }}"
+          vars:
+            rhui_nw_repository_pattern:   "^rhel-{{ ansible_distribution_major_version }}-for-{{ ansible_architecture }}-sap-netweaver(-e4s|-eus)?-rhui-rpms$"
+
         - name:                        "1.3.0 Repository - REDHAT - Configure existing RHUI repositories"
           when:                        rhui_repository_inventory.stdout.split() | select('search', 'rhui') | list | length > 0
           block:
@@ -45,12 +54,11 @@
 
             - name:                    "1.3.0 Repository - REDHAT - Validate RHUI SAP Solutions repository"
               when:
-                - database_high_availability | default(false) | bool
-                - node_tier | default('') == 'hana'
+                - database_high_availability | default(false) | bool or scs_high_availability | default(false) | bool
               ansible.builtin.assert:
                 that:
-                  - rhui_repository_ids | select('search', '-sap-solutions-') | list | length == 1
-                fail_msg:              "Expected a RHUI SAP Solutions repository for HANA HA agents; found {{ rhui_repository_ids }}."
+                  - rhui_repository_ids | select('search', '-highavailability-') | list | length == 1
+                fail_msg:              "Expected a RHUI SAP High Availability repository for HANA HA agents; found {{ rhui_repository_ids }}."
 
             - name:                    "1.3.0 Repository - REDHAT - Ensure DNF config-manager is available"
               ansible.builtin.dnf:
@@ -63,6 +71,15 @@
               community.general.dnf_config_manager:
                 name:                  "{{ rhui_repository_ids }}"
                 state:                 enabled
+
+            - name:                    "1.3.0 Repository - REDHAT - Enable RHUI Netweaver repositories"
+              when:
+                - platform != 'HANA'
+                - rhui_nw_repository_ids | length > 0
+              community.general.dnf_config_manager:
+                name:                  "{{ rhui_nw_repository_ids }}"
+                state:                 enabled
+
 
     - name:                            "1.3.0 Repository - REDHAT - Check that yum repos are registered"
       ansible.builtin.command:         yum repolist # noqa: command-instead-of-module
