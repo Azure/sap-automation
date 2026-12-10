@@ -16,9 +16,9 @@
           changed_when:                false
           check_mode:                  false
 
-        - name:                        "1.3.0 Repository - REDHAT - Select RHUI High Availability repositories"
+        - name:                        "1.3.0 Repository - REDHAT - Show repositories"
           ansible.builtin.debug:
-            msg:                       "Repositories {{ rhui_repository_inventory.stdout.split() }}
+            msg:                       "Repositories {{ rhui_repository_inventory.stdout.split() }}"
 
         - name:                        "1.3.0 Repository - REDHAT - Select RHUI binary repositories"
           ansible.builtin.set_fact:
