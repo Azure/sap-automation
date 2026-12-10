@@ -25,7 +25,7 @@
             rhui_repository_ids:       "{{ rhui_repository_inventory.stdout.split() |
                                            select('match', rhui_repository_pattern) | unique | list }}"
           vars:
-            rhui_repository_pattern:   "^rhel-{{ ansible_distribution_major_version }}-for-{{ ansible_architecture }}-(baseos|appstream|sap-solutions)(-e4s|-eus)?-rhui-rpms$"
+            rhui_repository_pattern:   "^rhel-{{ ansible_distribution_major_version }}-for-{{ ansible_architecture }}-(baseos|appstream)(-e4s|-eus)?-rhui-rpms$"
 
         - name:                        "1.3.0 Repository - REDHAT - Add HA repositories"
           when: >-
@@ -52,6 +52,14 @@
                                            select('match', rhui_nw_repository_pattern) | unique | list }}"
           vars:
             rhui_nw_repository_pattern:   "^rhel-{{ ansible_distribution_major_version }}-for-{{ ansible_architecture }}-sap-netweaver(-e4s|-eus)?-rhui-rpms$"
+
+        - name:                        "1.3.0 Repository - REDHAT - Add Netweaver repositories"
+          when:
+            - platform != 'HANA'
+            - rhui_nw_repository_ids | length > 0
+          ansible.builtin.set_fact:
+            rhui_repository_ids:       "{{ rhui_repository_ids + rhui_nw_repository_ids }}"
+
 
         - name:                        "1.3.0 Repository - REDHAT - Configure existing RHUI repositories"
           when:                        rhui_repository_inventory.stdout.split() | select('search', 'rhui') | list | length > 0
