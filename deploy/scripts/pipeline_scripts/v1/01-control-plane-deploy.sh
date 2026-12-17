@@ -324,7 +324,7 @@ fi
 echo -e "$green--- Validations ---$reset"
 
 if [ -z "${TF_VAR_ansible_core_version}" ]; then
-    export TF_VAR_ansible_core_version=2.16.18
+    export TF_VAR_ansible_core_version=2.16.20
 fi
 
 file_REMOTE_STATE_SA=""

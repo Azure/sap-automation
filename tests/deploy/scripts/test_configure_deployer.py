@@ -20,8 +20,8 @@ BASH = str(GIT_BASH) if GIT_BASH.is_file() else shutil.which("bash")
     "release,version,interpreter,packages",
     [
         ("8.10", "2.11", "python3", {"python36", "python3-pip"}),
-        ("9.6", "2.16", "python3.11", {"python3.11", "python3.11-pip", "python3-pip"}),
-        ("10.0", "2.16", "python3", {"python3-pip"}),
+        ("9.6", "2.16.20", "python3.11", {"python3.11", "python3.11-pip", "python3-pip"}),
+        ("10.0", "2.16.20", "python3", {"python3-pip"}),
     ],
 )
 def test_rhel_packages_and_ansible_interpreter(script, release, version, interpreter, packages):

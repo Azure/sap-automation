@@ -583,11 +583,11 @@ ok: [x91app00l379] =>
         ansible_user: azureadm
         ansible_verbosity: 2
         ansible_version:
-            full: 2.16.17
+            full: 2.16.20
             major: 2
             minor: 16
             revision: 17
-            string: 2.16.17
+            string: 2.16.20
         become_user: root
         connection_type: key
         discovered_interpreter_python: /usr/bin/python3
@@ -686,11 +686,11 @@ ok: [x91app00l379] =>
                 ansible_user: azureadm
                 ansible_verbosity: 2
                 ansible_version:
-                    full: 2.16.17
+                    full: 2.16.20
                     major: 2
                     minor: 16
                     revision: 17
-                    string: 2.16.17
+                    string: 2.16.20
                 become_user: root
                 connection_type: key
                 discovered_interpreter_python: /usr/bin/python3
@@ -814,11 +814,11 @@ ok: [x91app00l379] =>
                 ansible_user: azureadm
                 ansible_verbosity: 2
                 ansible_version:
-                    full: 2.16.17
+                    full: 2.16.20
                     major: 2
                     minor: 16
                     revision: 17
-                    string: 2.16.17
+                    string: 2.16.20
                 become_user: root
                 connection_type: key
                 discovered_interpreter_python: /usr/bin/python3
@@ -894,11 +894,11 @@ ok: [x91app00l379] =>
                 ansible_user: azureadm
                 ansible_verbosity: 2
                 ansible_version:
-                    full: 2.16.17
+                    full: 2.16.20
                     major: 2
                     minor: 16
                     revision: 17
-                    string: 2.16.17
+                    string: 2.16.20
                 become_user: root
                 connection_type: key
                 group_names:
@@ -1014,11 +1014,11 @@ ok: [x91app00l379] =>
                 ansible_user: azureadm
                 ansible_verbosity: 2
                 ansible_version:
-                    full: 2.16.17
+                    full: 2.16.20
                     major: 2
                     minor: 16
                     revision: 17
-                    string: 2.16.17
+                    string: 2.16.20
                 become_user: root
                 connection_type: key
                 discovered_interpreter_python: /usr/bin/python3
@@ -1140,11 +1140,11 @@ ok: [x91app00l379] =>
                 ansible_user: azureadm
                 ansible_verbosity: 2
                 ansible_version:
-                    full: 2.16.17
+                    full: 2.16.20
                     major: 2
                     minor: 16
                     revision: 17
-                    string: 2.16.17
+                    string: 2.16.20
                 become_user: root
                 connection_type: key
                 discovered_interpreter_python: /usr/bin/python3
@@ -1220,11 +1220,11 @@ ok: [x91app00l379] =>
                 ansible_user: azureadm
                 ansible_verbosity: 2
                 ansible_version:
-                    full: 2.16.17
+                    full: 2.16.20
                     major: 2
                     minor: 16
                     revision: 17
-                    string: 2.16.17
+                    string: 2.16.20
                 become_user: root
                 connection_type: key
                 group_names:
