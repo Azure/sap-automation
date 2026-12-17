@@ -70,11 +70,15 @@ parameters:
     - { tier: 'sapos', node_tier: 'app',        name: 'vm.swappiness',                              value: '60',                   state: 'present' }
     - { tier: 'sapos', node_tier: 'scs',        name: 'vm.swappiness',                              value: '10',                   state: 'present' }
     - { tier: 'sapos', node_tier: 'ers',        name: 'vm.swappiness',                              value: '10',                   state: 'present' }
-    - { tier: 'sapos', node_tier: 'db2',        name: 'vm.swappiness',                              value: '10',                   state: 'present' }
+    - { tier: 'sapos', node_tier: 'db2',        name: 'vm.swappiness',                              value: '5',                    state: 'present' }
     - { tier: 'sapos', node_tier: 'oracle',     name: 'vm.swappiness',                              value: '10',                   state: 'present' }
     - { tier: 'sapos', node_tier: 'oracle-asm', name: 'vm.swappiness',                              value: '10',                   state: 'present' }
     - { tier: 'sapos', node_tier: 'oracle-multi-sid', name: 'vm.swappiness',                        value: '10',                   state: 'present' }
     - { tier: 'sapos', node_tier: 'hana',       name: 'vm.swappiness',                              value: '10',                   state: 'present' }
+    - { tier: 'ha',    node_tier: 'scs',        name: 'net.ipv4.tcp_timestamps',                    value: '0',                    state: 'present' }
+    - { tier: 'ha',    node_tier: 'ers',        name: 'net.ipv4.tcp_timestamps',                    value: '0',                    state: 'present' }
+    - { tier: 'ha',    node_tier: 'hana',       name: 'net.ipv4.tcp_timestamps',                    value: '0',                    state: 'present' }
+    - { tier: 'ha',    node_tier: 'db2',        name: 'net.ipv4.tcp_timestamps',                    value: '0',                    state: 'present' }
 
   sles_sap15:
     - { tier: 'os',    node_tier: 'all',        name: 'fs.protected_hardlinks',                     value: '1',                    state: 'present' }
