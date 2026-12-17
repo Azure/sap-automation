@@ -8,7 +8,7 @@ if [ ! -f "/etc/profile.d/deploy_server.sh" ]; then
 
 	pip3 uninstall -y ansible-core --verbose
 
-	pip3 install ansible-core=="${ansible_core_version:-2.16.14}" \
+	pip3 install ansible-core=="${ansible_core_version:-2.16.20}" \
 		argcomplete==3.5.3 \
 		'pywinrm==0.5.0' \
 		netaddr==1.3.0 \

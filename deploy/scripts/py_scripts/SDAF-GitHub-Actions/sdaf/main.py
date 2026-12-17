@@ -375,7 +375,7 @@ def main():
             "DOCKER_IMAGE": user_data["docker_image"],
             "TF_IN_AUTOMATION": "true",
             "TF_LOG": "ERROR",
-            "ANSIBLE_CORE_VERSION": "2.16",
+            "ANSIBLE_CORE_VERSION": "2.16.20",
             "TF_VERSION": "1.17.0",
             "ARM_ENVIRONMENT": user_data["terraform_environment"],
             "AZURE_ENVIRONMENT": user_data["azure_environment"],
