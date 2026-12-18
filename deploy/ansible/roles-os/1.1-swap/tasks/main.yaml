@@ -174,8 +174,8 @@
     - name:                            "1.1 Swap - Install NVMe swap dependencies (RHEL)"
       when:
         - ansible_os_family | upper == "REDHAT"
-        - ansible_major_version | int >= 8
-        - ansible_major_version | int < 10
+        - ansible_distribution_major_version | int >= 8
+        - ansible_distribution_major_version | int < 10
 
       ansible.builtin.dnf:
         name:
@@ -190,7 +190,7 @@
     - name:                            "1.1 Swap - Install NVMe swap dependencies (RHEL)"
       when:
         - ansible_os_family | upper == "REDHAT"
-        - ansible_major_version | int >= 10
+        - ansible_distribution_major_version | int >= 10
       ansible.builtin.dnf:
         name:
           - nvme-cli
