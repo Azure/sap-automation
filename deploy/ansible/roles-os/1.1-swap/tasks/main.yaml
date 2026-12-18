@@ -195,9 +195,10 @@
         name:
           - nvme-cli
           - mdadm
+          - gdisk
         state:                         present
-        disablerepo:                   "epel*"
         skip_broken:                   true
+        enablerepo:                    "epel*"
         nobest:                        true
 
 
