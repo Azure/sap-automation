@@ -2401,11 +2401,11 @@
 #         ansible_userspace_bits: '64'
 #         ansible_verbosity: 1
 #         ansible_version:
-#             full: 2.16.18
+#             full: 2.16.20
 #             major: 2
 #             minor: 16
 #             revision: 18
-#             string: 2.16.18
+#             string: 2.16.20
 #         ansible_virtualization_role: guest
 #         ansible_virtualization_tech_guest:
 #         - VirtualPC
