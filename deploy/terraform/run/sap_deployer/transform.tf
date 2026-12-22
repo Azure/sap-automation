@@ -191,6 +191,7 @@ locals {
                                             assign_subscription_permissions = var.deployer_assign_subscription_permissions
                                             network_security_perimeter      = local.network_security_perimeter
                                             use_entra_login                 = var.use_entra_login
+                                            default_outbound_access_enabled = var.default_outbound_access_enabled
                                          }
 
   firewall                             = {

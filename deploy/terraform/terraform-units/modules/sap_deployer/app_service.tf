@@ -25,6 +25,7 @@ resource "azurerm_subnet" "webapp" {
                                                   )
 
   address_prefixes                              = [var.infrastructure.virtual_network.management.subnet_webapp.prefix]
+  default_outbound_access_enabled               = var.options.default_outbound_access_enabled
 
   private_endpoint_network_policies             = var.use_private_endpoint ? "Enabled" : "Disabled"
 

@@ -10,6 +10,7 @@ resource "azurerm_subnet" "firewall" {
   count                                      = var.firewall.deployment && !var.infrastructure.virtual_network.management.subnet_firewall.exists ? 1 : 0
   name                                       = local.firewall_subnet_name
   address_prefixes                           = [var.infrastructure.virtual_network.management.subnet_firewall.prefix]
+  default_outbound_access_enabled            = var.options.default_outbound_access_enabled
   resource_group_name                        = var.infrastructure.virtual_network.management.exists ? (
                                                  data.azurerm_virtual_network.vnet_mgmt[0].resource_group_name) : (
                                                  azurerm_virtual_network.vnet_mgmt[0].resource_group_name

@@ -122,6 +122,13 @@ variable "management_network_flow_timeout_in_minutes"      {
                                                   }
                                                 }
 
+variable "default_outbound_access_enabled"      {
+                                                  description = "Boolean value indicating if default outbound access should be enabled for the deployment. When false, private subnets block outbound access to the internet"
+                                                  default     = true
+                                                  type        = bool
+                                                }
+
+
 #######################################4#######################################8
 #                                                                              #
 #                          Management Subnet variables                         #

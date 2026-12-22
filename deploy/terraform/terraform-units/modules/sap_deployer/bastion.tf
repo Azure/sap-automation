@@ -23,6 +23,8 @@ resource "azurerm_subnet" "bastion" {
 
   private_endpoint_network_policies    = var.use_private_endpoint ? "Enabled" : "Disabled"
 
+  default_outbound_access_enabled      = var.options.default_outbound_access_enabled
+
   dynamic "service_endpoint" {
                                          for_each = local.service_endpoints
                                            content {

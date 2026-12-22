@@ -62,8 +62,10 @@ resource "azurerm_subnet" "subnet_mgmt" {
   resource_group_name                  = var.infrastructure.virtual_network.management.exists ? data.azurerm_virtual_network.vnet_mgmt[0].resource_group_name : azurerm_virtual_network.vnet_mgmt[0].resource_group_name
   virtual_network_name                 = var.infrastructure.virtual_network.management.exists ? data.azurerm_virtual_network.vnet_mgmt[0].name : azurerm_virtual_network.vnet_mgmt[0].name
   address_prefixes                     = [var.infrastructure.virtual_network.management.subnet_mgmt.prefix]
+  default_outbound_access_enabled      = var.options.default_outbound_access_enabled
 
   private_endpoint_network_policies    = !var.use_private_endpoint ? "Enabled" : "Disabled"
+
 
   dynamic "service_endpoint" {
                                          for_each = local.app_service_endpoints
