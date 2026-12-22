@@ -403,7 +403,7 @@ ubuntu)
 	echo "we are inside ubuntu"
 	rel=$(lsb_release -a | grep Release | cut -d':' -f2 | xargs)
 	if [ "$rel" == "22.04" ]; then
-		ansible_version="2.16"
+		ansible_version="2.16.20"
 		ansible_major="${ansible_version%%.*}"
 		ansible_minor=$(echo "${ansible_version}." | cut -d . -f 2)
 	fi
@@ -411,7 +411,7 @@ ubuntu)
 sles)
 	echo "we are inside sles"
 	if [[ "$(get_distro_version)" == "16."* ]]; then
-		ansible_version="2.16"
+		ansible_version="2.16.20"
 	else
 		ansible_version="2.11"
 	fi
@@ -432,10 +432,10 @@ rhel)
 	if [[ "$(get_distro_version)" == "8."* ]]; then
 		ansible_version="2.11"
 	elif [[ "$(get_distro_version)" == "9."* ]]; then
-		ansible_version="2.16"
+		ansible_version="2.16.20"
 		ansible_python="python3.11"
 	else
-		ansible_version="2.16"
+		ansible_version="2.16.20"
 	fi
 	ansible_major="${ansible_version%%.*}"
 	ansible_minor=$(echo "${ansible_version}." | cut -d . -f 2)
