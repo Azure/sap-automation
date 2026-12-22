@@ -60,7 +60,7 @@ resource "azurerm_dev_center_dev_box_definition" "deployer" {
   count                                         = var.infrastructure.dev_center_deployment ? 1 : 0
   location                                      = var.infrastructure.resource_group.exists ? data.azurerm_resource_group.deployer[0].location : azurerm_resource_group.deployer[0].location
   dev_center_id                                 = azurerm_dev_center.deployer[0].id
-  image_reference_id                            = "${azurerm_dev_center.deployer[0].id}/galleries/default/images/microsoftvisualstudio_visualstudioplustools_vs-2022-ent-general-win10-m365-gen2"
+  image_reference_id                            = "${azurerm_dev_center.deployer[0].id}/galleries/default/images/microsoftvisualstudio_windowsplustools_base-win11-gen2"
   sku_name                                      = "general_i_8c32gb256ssd_v2"
 }
 
