@@ -16,6 +16,12 @@ resource "azurerm_subnet" "admin" {
   address_prefixes                     = [var.infrastructure.virtual_networks.sap.subnet_admin.prefix]
   default_outbound_access_enabled      = var.options.default_outbound_access_enabled
 
+  dynamic "service_endpoint" {
+                                         for_each = local.service_endpoints
+                                           content {
+                                             service            = service_endpoint.value
+                                           }
+
 }
 
 resource "azurerm_subnet_route_table_association" "admin" {
@@ -51,7 +57,11 @@ resource "azurerm_subnet" "db" {
   address_prefixes                     = [var.infrastructure.virtual_networks.sap.subnet_db.prefix]
   default_outbound_access_enabled      = var.options.default_outbound_access_enabled
 
-  service_endpoints                    = ["Microsoft.Storage", "Microsoft.KeyVault"]
+  dynamic "service_endpoint" {
+                                         for_each = local.service_endpoints
+                                           content {
+                                             service            = service_endpoint.value
+                                           }
 
 }
 
@@ -92,7 +102,11 @@ resource "azurerm_subnet" "storage" {
   address_prefixes                     = [var.infrastructure.virtual_networks.sap.subnet_storage.prefix]
   default_outbound_access_enabled      = var.options.default_outbound_access_enabled
 
-  service_endpoints                    = ["Microsoft.Storage", "Microsoft.KeyVault"]
+  dynamic "service_endpoint" {
+                                         for_each = local.service_endpoints
+                                           content {
+                                             service            = service_endpoint.value
+                                           }
 
 }
 
