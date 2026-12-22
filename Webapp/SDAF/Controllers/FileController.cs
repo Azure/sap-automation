@@ -4,6 +4,8 @@
 using SDAFWebApp.Models;
 using SDAFWebApp.Services;
 using SDAFWebApp.Controllers;
+using Azure;
+using Azure.Storage.Blobs.Models;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -503,11 +505,23 @@ namespace SDAFWebApp.Controllers
                 return file ?? LoadFallbackFile(filename, type);
             }
 
-            catch (Exception ex) when (ex is AggregateException || (ex is RepositoryOperationException repositoryException && repositoryException.ErrorCategory == RepositoryErrorCategory.NotFound))
+            catch (Exception ex) when (IsMissingFile(ex))
             {
                 _logger.LogInformation(ex, "Images configuration was not found; using packaged fallback for type {FileType}", type);
                 return LoadFallbackFile(filename, type);
             }
+        }
+
+        private static bool IsMissingFile(Exception exception)
+        {
+            return exception switch
+            {
+                RepositoryOperationException repository => repository.ErrorCategory == RepositoryErrorCategory.NotFound,
+                RequestFailedException storage => storage.Status == 404 && storage.ErrorCode == BlobErrorCode.BlobNotFound,
+                AggregateException aggregate => aggregate.InnerExceptions.Count > 0 &&
+                    aggregate.InnerExceptions.All(IsMissingFile),
+                _ => false
+            };
         }
 
         private static AppFile LoadFallbackFile(string filename, int type)
@@ -532,7 +546,7 @@ namespace SDAFWebApp.Controllers
             }
 
             byte[] byteContent = System.IO.File.ReadAllBytes(
-                Path.Combine("ParameterDetails", newName));
+                Path.Combine(AppContext.BaseDirectory, "ParameterDetails", newName));
 
             return new AppFile
             {

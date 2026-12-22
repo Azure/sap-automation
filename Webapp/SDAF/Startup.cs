@@ -157,9 +157,16 @@ namespace SDAFWebApp
                     provider.GetRequiredService<SystemService>(),
                     provider.GetRequiredService<ILogger<TableStorageServiceSelector<SystemEntity>>>()));
 
-            // Uploaded files and system artifacts always use the storage account.
-            services.AddScoped<ITableStorageService<AppFile>>(provider =>
-                provider.GetRequiredService<AppFileService>());
+            services.AddScoped<RepositoryAppFileService>(provider =>
+                new RepositoryAppFileService(
+                    provider.GetRequiredService<IRepositoryDataAccessProvider>(),
+                    provider.GetRequiredService<IRepositoryPathConvention>(),
+                    provider.GetRequiredService<RestHelper>(),
+                    provider.GetRequiredService<IDatabaseSettings>()));
+
+            // System custom sizing/naming files use the repository unless persistence is StorageOnly;
+            // all other uploaded files (workload zone and system templates) always use the storage account.
+            services.AddScoped<ITableStorageService<AppFile>, AppFileServiceRouter>();
 
             services.AddAzureClients(builder =>
             {
