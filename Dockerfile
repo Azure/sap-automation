@@ -3,7 +3,7 @@ FROM mcr.microsoft.com/azurelinux/base/core:3.0@sha256:0cdd0c6a200fc2b5d6da711c3
 ARG TF_VERSION=1.17.0
 ARG YQ_VERSION=v4.42.1
 ARG NODE_VERSION=26.1.0
-ARG ANSIBLE_VERSION=2.16.18
+ARG ANSIBLE_VERSION=2.16.20
 
 # Install core utilities and system tools
 RUN tdnf install -y \
