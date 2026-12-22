@@ -700,7 +700,7 @@ if ($general_group_id.Length -eq 0) {
                                                   Deployment_Configuration_Path=WORKSPACES `
                                                   Branch=main                              `
                                                   tf_version="1.17.0"                      `
-                                                  ansible_core_version="2.16.18"           `
+                                                  ansible_core_version="2.16.20"           `
                                                   S-Username=$SUserName                    `
                                                   S-Password=$SPassword                    `
                                       --authorize true                                     `
